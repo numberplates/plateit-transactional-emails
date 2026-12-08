@@ -69,7 +69,10 @@ Template lookup order (first match wins):
 1. `overrides/<event>/companies/<id>/`
 2. `src/templates/<event>/`
 3. `overrides/shared/companies/<id>/`
-4. `src/templates/shared/`
+4. `overrides/shared/`
+5. `src/templates/shared/`
+
+For example, `overrides/shared/order_url.twig` changes the order URL for all companies; company-specific files take precedence.
 
 Paths above are relative to the application root. Copy only files that differ. For example, `overrides/shared/companies/1/footer.html.twig` overrides company 1's shared HTML footer; `overrides/order_place/companies/1/body.html.twig` changes only its order confirmation body.
 
@@ -77,7 +80,7 @@ The root `overrides/` directory is Git-ignored, so local branding survives repos
 
 All templates receive `order`; original payload fields remain available. HTML templates use `.html.twig` and automatic escaping; plain text templates use `.twig`. Override `order_url.twig` to change the status/upload link; output only the URL with query values URL-encoded.
 
-CSS cascades in this order: shared default → event default → shared company override → event company override. Defaults live under `src/templates/`; company styles live under `overrides/` using the same paths as above. Edit `styles.css` at the appropriate level; both preview and delivery automatically inline it.
+CSS cascades in this order: shared default → event default → global shared override → shared company override → event company override. Defaults live under `src/templates/`; company styles live under `overrides/` using the same paths as above. Edit `styles.css` at the appropriate level; both preview and delivery automatically inline it.
 
 ## Company Images
 

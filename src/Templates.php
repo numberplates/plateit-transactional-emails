@@ -29,6 +29,7 @@ final class Templates
             $overrides . '/' . $eventDirectory . '/companies/' . $companyId,
             $base,
             $overrides . '/shared/companies/' . $companyId,
+            $overrides . '/shared',
             $shared,
         ], 'is_dir'));
         // Preserve the original payload fields and expose the order consistently.
@@ -49,6 +50,7 @@ final class Templates
         $css = $this->readStyles($shared . '/styles.css');
         foreach ([
             $base . '/styles.css',
+            $overrides . '/shared/styles.css',
             $overrides . '/shared/companies/' . $companyId . '/styles.css',
             $overrides . '/' . $eventDirectory . '/companies/' . $companyId . '/styles.css',
         ] as $stylesheet) {
